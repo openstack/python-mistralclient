@@ -12,6 +12,7 @@ Using mistralclient
    :maxdepth: 2
 
    cli/cli_usage_with_openstack
+   cli/cli_usage_standalone
    cli/cli_usage_with_keycloak
    cli/cli_usage_targeting_workflows
    cli/cli_usage_source_execution

@@ -38,6 +38,7 @@ include = ["mistralclient*"]
 
 [project.scripts]
 mistral = "mistralclient.shell:main"
+mistral-standalone = "mistralclient.standalone.shell:main"
 
 [project.entry-points."openstack.cli.extension"]
 workflow_engine = "mistralclient.osc.plugin"

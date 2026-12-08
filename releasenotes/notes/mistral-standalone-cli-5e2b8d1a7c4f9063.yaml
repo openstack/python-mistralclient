@@ -1,0 +1,13 @@
+---
+features:
+  - |
+    New ``mistral-standalone`` command for Mistral deployed without Keystone.
+    It offers the same commands as the OpenStack client plugin (``workflow
+    list``, ``workflow execution create``, ...) and supports three
+    authentication types: ``none``, ``token`` (a pre-issued token sent as
+    ``X-Auth-Token``) and ``keycloak-oidc``. It also supports the
+    ``--os-target-*`` options to run OpenStack actions on a target cloud,
+    with any of these authentication types.
+    Each option can also be set with an environment variable, for example
+    ``MISTRAL_URL``, ``MISTRAL_INSECURE`` or ``MISTRAL_CACERT``.
+    Use the ``openstack`` command for Mistral in an OpenStack cloud.
