@@ -112,6 +112,36 @@ class TestTasksV2(base.BaseClientV2Test):
         }
         self.assertDictEqual(body, self.requests_mock.last_request.json())
 
+    def test_skip(self):
+        url = self.TEST_URL + URL_TEMPLATE_ID % TASK['id']
+        self.requests_mock.put(url, json=TASK)
+
+        task = self.tasks.skip(TASK['id'])
+
+        self.assertDictEqual(
+            tasks.Task(self.tasks, TASK).to_dict(),
+            task.to_dict()
+        )
+        self.assertDictEqual(
+            {'state': 'SKIPPED', 'id': TASK['id']},
+            self.requests_mock.last_request.json()
+        )
+
+    def test_skip_with_env(self):
+        url = self.TEST_URL + URL_TEMPLATE_ID % TASK['id']
+        self.requests_mock.put(url, json=TASK)
+
+        self.tasks.skip(TASK['id'], env={'k1': 'foobar'})
+
+        self.assertDictEqual(
+            {
+                'state': 'SKIPPED',
+                'id': TASK['id'],
+                'env': jsonutils.dumps({'k1': 'foobar'})
+            },
+            self.requests_mock.last_request.json()
+        )
+
     def test_rerun_no_reset(self):
         url = self.TEST_URL + URL_TEMPLATE_ID % TASK['id']
         self.requests_mock.put(url, json=TASK)

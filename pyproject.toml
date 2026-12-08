@@ -90,6 +90,7 @@ task_execution_show = "mistralclient.commands.v2.tasks:Get"
 task_execution_published_show = "mistralclient.commands.v2.tasks:GetPublished"
 task_execution_result_show = "mistralclient.commands.v2.tasks:GetResult"
 task_execution_rerun = "mistralclient.commands.v2.tasks:Rerun"
+task_execution_skip = "mistralclient.commands.v2.tasks:Skip"
 task_execution_sub-execution_list = "mistralclient.commands.v2.tasks:SubExecutionsLister"
 
 action_definition_list = "mistralclient.commands.v2.actions:List"

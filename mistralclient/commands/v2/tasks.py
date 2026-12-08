@@ -220,6 +220,42 @@ class Rerun(command.ShowOne):
         return TaskFormatter.format(execution)
 
 
+class Skip(command.ShowOne):
+    """Skip a task in ERROR state and continue the workflow."""
+
+    def get_parser(self, prog_name):
+        parser = super(Skip, self).get_parser(prog_name)
+
+        parser.add_argument(
+            'id',
+            help='Task identifier'
+        )
+
+        parser.add_argument(
+            '-e',
+            '--env',
+            dest='env',
+            help='Environment variables (JSON/YAML string or file) to '
+                 'merge into the workflow execution environment. They '
+                 'apply to the tasks that run after the skipped one.'
+        )
+
+        return parser
+
+    def take_action(self, parsed_args):
+        mistral_client = self.app.client_manager.workflow_engine
+
+        env = (
+            utils.load_file(parsed_args.env)
+            if parsed_args.env and os.path.isfile(parsed_args.env)
+            else utils.load_content(parsed_args.env)
+        )
+
+        task = mistral_client.tasks.skip(parsed_args.id, env=env)
+
+        return TaskFormatter.format(task)
+
+
 class SubExecutionsLister(executions.SubExecutionsBaseLister):
     """List the sub-executions of a task execution."""
 

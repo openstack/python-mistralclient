@@ -1,0 +1,7 @@
+---
+features:
+  - |
+    A task execution in ERROR state can now be skipped with the new
+    ``openstack task execution skip`` command and the ``tasks.skip()``
+    client method. The workflow then continues as if the task had
+    succeeded.

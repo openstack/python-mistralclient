@@ -142,6 +142,23 @@ class TestCLITasksV2(base.BaseCommandTest):
 
         self.assertEqual(EXPECTED_TASK_RESULT, result[1])
 
+    def test_skip(self):
+        self.client.tasks.skip.return_value = TASK
+
+        result = self.call(task_cmd.Skip, app_args=['id'])
+
+        self.assertEqual(EXPECTED_TASK_RESULT, result[1])
+        self.client.tasks.skip.assert_called_once_with('id', env={})
+
+    def test_skip_with_env(self):
+        self.client.tasks.skip.return_value = TASK
+
+        self.call(task_cmd.Skip, app_args=['id', '--env', '{"k1": "foobar"}'])
+
+        self.client.tasks.skip.assert_called_once_with(
+            'id', env={'k1': 'foobar'}
+        )
+
     def test_rerun_no_reset(self):
         self.client.tasks.rerun.return_value = TASK
 

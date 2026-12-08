@@ -65,16 +65,30 @@ class TaskManager(base.ResourceManager):
             returned_res_cls=executions.Execution
         )
 
-    def rerun(self, task_ex_id, reset=True, env=None):
+    def _update_state(self, task_ex_id, state, env=None, **extra):
         url = '/tasks/%s' % task_ex_id
 
         body = {
             'id': task_ex_id,
-            'state': 'RUNNING',
-            'reset': reset
+            'state': state
         }
+        body.update(extra)
 
         if env:
             body['env'] = jsonutils.dumps(env)
 
         return self._update(url, body)
+
+    def rerun(self, task_ex_id, reset=True, env=None):
+        return self._update_state(task_ex_id, 'RUNNING', env=env, reset=reset)
+
+    def skip(self, task_ex_id, env=None):
+        """Skip a task execution in ERROR state.
+
+        The workflow then continues as if the task had succeeded.
+
+        :param env: Environment variables to merge into the workflow
+            execution environment before the workflow continues. They
+            apply to the tasks that run after the skipped one.
+        """
+        return self._update_state(task_ex_id, 'SKIPPED', env=env)
