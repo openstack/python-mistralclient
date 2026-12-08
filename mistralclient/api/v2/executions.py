@@ -102,9 +102,13 @@ class ExecutionManager(base.ResourceManager):
 
         return self._get('/executions/%s' % id)
 
-    def get_ex_sub_executions(self, id, errors_only='', max_depth=-1):
+    def get_ex_sub_executions(self, id, errors_only='', max_depth=-1,
+                              include_output=False):
         ex_sub_execs_path = '/executions/%s/executions%s'
         params = '?max_depth=%s&errors_only=%s' % (max_depth, errors_only)
+
+        if include_output:
+            params += '&include_output=True'
 
         return self._list(
             ex_sub_execs_path % (id, params),

@@ -264,6 +264,23 @@ class TestCLIExecutionsV2(base.BaseCommandTest):
             self.client.executions.get_ex_sub_executions.call_args_list
         )
 
+    def test_sub_executions_include_output(self):
+        self.client.executions.get_ex_sub_executions.return_value = \
+            EXECS_LIST
+
+        result = self.call(
+            execution_cmd.SubExecutionsLister,
+            app_args=[EXEC_DICT['id'], '--include-output']
+        )
+
+        self.assertEqual(
+            [mock.call(EXEC_DICT['id'], errors_only='', max_depth=-1,
+                       include_output=True)],
+            self.client.executions.get_ex_sub_executions.call_args_list
+        )
+        self.assertEqual('Output', result[0][-1])
+        self.assertEqual(len(result[0]), len(result[1][0]))
+
     def test_sub_executions_errors_only(self):
         self.client.executions.get_ex_sub_executions.return_value = \
             EXECS_LIST

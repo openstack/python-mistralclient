@@ -609,21 +609,35 @@ class SubExecutionsBaseLister(cliff_lister):
                  'If 0, only the root workflow execution and its '
                  'tasks will be included'
         )
+        parser.add_argument(
+            '--include-output',
+            dest='include_output',
+            action='store_true',
+            help='Include the output of each execution.'
+        )
 
         return parser
 
     def _get_resources(self, parsed_args):
         resource_function = self._get_resources_function()
         errors_only = parsed_args.errors_only or ''
+        kwargs = {}
+
+        if parsed_args.include_output:
+            kwargs['include_output'] = True
 
         return resource_function(
             parsed_args.id,
             errors_only=errors_only,
             max_depth=parsed_args.max_depth,
+            **kwargs
         )
 
     def take_action(self, parsed_args):
         format_func = self._get_format_function()
+
+        if parsed_args.include_output:
+            format_func = base.with_output(format_func)
         execs_list = self._get_resources(parsed_args)
 
         if not isinstance(execs_list, list):

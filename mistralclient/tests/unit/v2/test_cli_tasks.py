@@ -188,6 +188,21 @@ class TestCLITasksV2(base.BaseCommandTest):
             self.client.tasks.get_task_sub_executions.call_args_list
         )
 
+    def test_sub_executions_include_output(self):
+        self.client.tasks.get_task_sub_executions.return_value = \
+            TASK_SUB_WF_EXEC
+
+        self.call(
+            task_cmd.SubExecutionsLister,
+            app_args=[TASK_DICT['id'], '--include-output']
+        )
+
+        self.assertEqual(
+            [mock.call(TASK_DICT['id'], errors_only='', max_depth=-1,
+                       include_output=True)],
+            self.client.tasks.get_task_sub_executions.call_args_list
+        )
+
     def test_sub_executions_errors_only(self):
         self.client.tasks.get_task_sub_executions.return_value = \
             TASK_SUB_WF_EXEC

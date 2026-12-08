@@ -1,0 +1,8 @@
+---
+features:
+  - |
+    ``openstack workflow execution sub-execution list`` and ``openstack task
+    execution sub-execution list`` have a new ``--include-output`` option
+    that adds an Output column. The ``get_ex_sub_executions()`` and
+    ``get_task_sub_executions()`` client methods accept a matching
+    ``include_output`` argument.

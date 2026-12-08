@@ -51,9 +51,13 @@ class TaskManager(base.ResourceManager):
 
         return self._get('/tasks/%s' % id)
 
-    def get_task_sub_executions(self, id, errors_only='', max_depth=-1):
+    def get_task_sub_executions(self, id, errors_only='', max_depth=-1,
+                                include_output=False):
         task_sub_execs_path = '/tasks/%s/executions%s'
         params = '?max_depth=%s&errors_only=%s' % (max_depth, errors_only)
+
+        if include_output:
+            params += '&include_output=True'
 
         return self._list(
             task_sub_execs_path % (id, params),

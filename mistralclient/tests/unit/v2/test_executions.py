@@ -366,3 +366,16 @@ class TestExecutionsV2(base.BaseClientV2Test):
             executions.Execution(self.executions, SUB_WF_EXEC).to_dict(),
             sub_execution_list[1].to_dict()
         )
+
+    def test_get_sub_executions_include_output(self):
+        url = self.TEST_URL + URL_TEMPLATE_SUB_EXECUTIONS \
+            % (EXEC['id'], '')
+
+        self.requests_mock.get(url, json={'executions': [EXEC]})
+
+        self.executions.get_ex_sub_executions(EXEC['id'], include_output=True)
+
+        self.assertEqual(
+            ['true'],
+            self.requests_mock.last_request.qs['include_output']
+        )
