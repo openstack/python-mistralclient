@@ -47,6 +47,39 @@ class EventTriggerManager(base.ResourceManager):
 
         return self._create('/event_triggers', data)
 
+    def update(self, id, name=None, workflow_id=None, workflow_input=None,
+               workflow_params=None):
+        """Update an event trigger.
+
+        Only the fields that are given (not None) are sent, and at least
+        one of them is required. Exchange, topic and event can not be
+        updated: delete the trigger and create a new one instead.
+        """
+        self._ensure_not_empty(id=id)
+
+        data = {}
+
+        if name is not None:
+            data['name'] = name
+
+        if workflow_id is not None:
+            data['workflow_id'] = workflow_id
+
+        if workflow_input is not None:
+            data['workflow_input'] = jsonutils.dumps(workflow_input)
+
+        if workflow_params is not None:
+            data['workflow_params'] = jsonutils.dumps(workflow_params)
+
+        if not data:
+            raise base.APIException(
+                400,
+                'Nothing to update: provide at least one of name, '
+                'workflow_id, workflow_input or workflow_params.'
+            )
+
+        return self._update('/event_triggers/%s' % id, data)
+
     def list(self, marker='', limit=None, sort_keys='', sort_dirs='',
              fields='', **filters):
         query_string = self._build_query_params(

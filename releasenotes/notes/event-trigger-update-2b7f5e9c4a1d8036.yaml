@@ -1,0 +1,8 @@
+---
+features:
+  - |
+    Event triggers can now be updated with the new ``openstack event trigger
+    update`` command (``mistral event-trigger-update`` in the legacy shell)
+    and the ``event_triggers.update()`` client method. The
+    name, workflow ID, workflow input and workflow params can be changed;
+    exchange, topic and event can not, as the Mistral API refuses it.

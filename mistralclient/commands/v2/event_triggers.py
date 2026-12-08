@@ -150,6 +150,60 @@ class Create(command.ShowOne):
         return EventTriggerFormatter.format(trigger)
 
 
+class Update(command.ShowOne):
+    """Update an event trigger.
+
+    Exchange, topic and event can not be updated: delete the trigger and
+    create a new one instead.
+    """
+
+    def get_parser(self, prog_name):
+        parser = super(Update, self).get_parser(prog_name)
+
+        parser.add_argument('event_trigger', help='Event trigger ID')
+        parser.add_argument('--name', help='New event trigger name')
+        parser.add_argument('--workflow-id', dest='workflow_id',
+                            help='New workflow ID')
+        parser.add_argument('--input', dest='workflow_input',
+                            help='New workflow input (JSON string or file)')
+        parser.add_argument('--params',
+                            help='New workflow params (JSON string or file)')
+
+        return parser
+
+    def take_action(self, parsed_args):
+        mistral_client = self.app.client_manager.workflow_engine
+
+        kwargs = {}
+
+        if parsed_args.name is not None:
+            kwargs['name'] = parsed_args.name
+
+        if parsed_args.workflow_id is not None:
+            kwargs['workflow_id'] = parsed_args.workflow_id
+
+        if parsed_args.workflow_input is not None:
+            kwargs['workflow_input'] = utils.load_json(
+                parsed_args.workflow_input
+            )
+
+        if parsed_args.params is not None:
+            kwargs['workflow_params'] = utils.load_json(parsed_args.params)
+
+        if not kwargs:
+            raise RuntimeError(
+                'Nothing to update: provide at least one of --name, '
+                '--workflow-id, --input or --params.'
+            )
+
+        trigger = mistral_client.event_triggers.update(
+            parsed_args.event_trigger,
+            **kwargs
+        )
+
+        return EventTriggerFormatter.format(trigger)
+
+
 class Delete(command.Command):
     """Delete trigger."""
 

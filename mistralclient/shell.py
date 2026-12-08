@@ -768,6 +768,8 @@ class MistralShell(app.App):
             mistralclient.commands.v2.event_triggers.Create,
             'event-trigger-delete':
             mistralclient.commands.v2.event_triggers.Delete,
+            'event-trigger-update':
+            mistralclient.commands.v2.event_triggers.Update,
             'member-create': mistralclient.commands.v2.members.Create,
             'member-delete': mistralclient.commands.v2.members.Delete,
             'member-update': mistralclient.commands.v2.members.Update,

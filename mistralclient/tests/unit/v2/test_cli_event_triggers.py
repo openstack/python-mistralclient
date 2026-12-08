@@ -59,6 +59,39 @@ class TestCLITriggersV2(base.BaseCommandTest):
             result[1]
         )
 
+    def test_update(self):
+        self.client.event_triggers.update.return_value = TRIGGER
+
+        result = self.call(
+            event_triggers_cmd.Update,
+            app_args=['456', '--name', 'new_name', '--input', '{"a": 1}',
+                      '--params', '{}']
+        )
+
+        self.client.event_triggers.update.assert_called_once_with(
+            '456', name='new_name', workflow_input={'a': 1},
+            workflow_params={}
+        )
+        self.assertEqual('456', result[1][0])
+
+    def test_update_empty_name(self):
+        self.client.event_triggers.update.return_value = TRIGGER
+
+        self.call(event_triggers_cmd.Update, app_args=['456', '--name', ''])
+
+        self.client.event_triggers.update.assert_called_once_with(
+            '456', name=''
+        )
+
+    def test_update_nothing(self):
+        self.assertRaises(
+            RuntimeError,
+            self.call,
+            event_triggers_cmd.Update,
+            app_args=['456']
+        )
+        self.assertFalse(self.client.event_triggers.update.called)
+
     def test_list(self):
         self.client.event_triggers.list.return_value = [TRIGGER]
 
