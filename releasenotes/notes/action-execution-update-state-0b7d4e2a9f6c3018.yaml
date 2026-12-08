@@ -1,0 +1,8 @@
+---
+fixes:
+  - |
+    ``openstack action execution update`` now requires ``--state``, as the
+    Mistral API refuses an update without a state. ``action_executions.update()``
+    raises a clear error when no state is given, or when the output is not a
+    JSON object, instead of sending a request that the API rejects. An empty
+    output (``{}``) is no longer silently dropped.

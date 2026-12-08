@@ -14,6 +14,7 @@
 
 from oslo_serialization import jsonutils
 
+from mistralclient.api import base as api_base
 from mistralclient.api.v2 import action_executions
 from mistralclient.tests.unit.v2 import base
 
@@ -67,6 +68,35 @@ class TestActionExecutions(base.BaseClientV2Test):
 
         self.assertEqual('my description', body['description'])
         self.assertNotIn('description', jsonutils.loads(body['params']))
+
+    def test_update_empty_output(self):
+        url = self.TEST_URL + URL_TEMPLATE_ID % ACTION_EXEC['id']
+        self.requests_mock.put(url, json=ACTION_EXEC)
+
+        self.action_executions.update(ACTION_EXEC['id'], 'SUCCESS', {})
+
+        self.assertEqual(
+            {'state': 'SUCCESS', 'output': {}},
+            self.requests_mock.last_request.json()
+        )
+
+    def test_update_output_not_an_object(self):
+        for output in (0, 3, [], ['a']):
+            self.assertRaises(
+                api_base.APIException,
+                self.action_executions.update,
+                ACTION_EXEC['id'],
+                'SUCCESS',
+                output
+            )
+
+    def test_update_without_state(self):
+        self.assertRaises(
+            api_base.APIException,
+            self.action_executions.update,
+            ACTION_EXEC['id'],
+            output='some output'
+        )
 
     def test_update(self):
         url = self.TEST_URL + URL_TEMPLATE_ID % ACTION_EXEC['id']

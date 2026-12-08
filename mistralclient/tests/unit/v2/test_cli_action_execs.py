@@ -169,6 +169,27 @@ class TestCLIActionExecutions(base.BaseCommandTest):
 
             self.assertEqual(expected_result, result[1])
 
+    @mock.patch('sys.stderr', new_callable=io.StringIO)
+    def test_update_requires_state(self, mock_stderr):
+        self.assertRaises(
+            SystemExit,
+            self.call,
+            action_ex_cmd.Update,
+            app_args=['id', '--output', '"result"']
+        )
+
+    def test_update_with_output(self):
+        self.client.action_executions.update.return_value = ACTION_EX
+
+        self.call(
+            action_ex_cmd.Update,
+            app_args=['id', '--state', 'SUCCESS', '--output', '{"sum": 3}']
+        )
+
+        self.client.action_executions.update.assert_called_once_with(
+            'id', 'SUCCESS', {'sum': 3}
+        )
+
     def test_update_invalid_state(self):
         states = ['IDLE', 'WAITING', 'DELAYED']
 

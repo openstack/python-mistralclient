@@ -52,17 +52,24 @@ class ActionExecutionManager(base.ResourceManager):
     def update(self, id, state=None, output=None):
         self._ensure_not_empty(id=id)
 
-        if not (state or output):
+        # The API refuses an update without a state, even to set the output.
+        if not state:
             raise base.APIException(
                 400,
-                "Please provide either state or output for action execution."
+                "Please provide the state of the action execution."
             )
 
-        data = {}
-        if state:
-            data['state'] = state
+        data = {'state': state}
 
-        if output:
+        if output is not None:
+            # The API only accepts a JSON object (or a string holding one).
+            if not isinstance(output, (dict, str)):
+                raise base.APIException(
+                    400,
+                    "The output of an action execution must be a JSON "
+                    "object, e.g. '{\"result\": 3}'."
+                )
+
             data['output'] = output
 
         return self._update('/action_executions/%s' % id, data)

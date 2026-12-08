@@ -259,13 +259,15 @@ class Update(command.ShowOne):
         parser.add_argument(
             '--state',
             dest='state',
+            required=True,
             choices=['PAUSED', 'RUNNING', 'SUCCESS', 'ERROR', 'CANCELLED'],
             help='Action execution state'
         )
         parser.add_argument(
             '--output',
             dest='output',
-            help='Action execution output'
+            help='Action execution output, as a JSON object '
+                 '(e.g. \'{"result": 3}\')'
         )
 
         return parser
@@ -273,7 +275,7 @@ class Update(command.ShowOne):
     def take_action(self, parsed_args):
         output = None
 
-        if parsed_args.output:
+        if parsed_args.output is not None:
             output = utils.load_json(parsed_args.output)
 
         mistral_client = self.app.client_manager.workflow_engine
