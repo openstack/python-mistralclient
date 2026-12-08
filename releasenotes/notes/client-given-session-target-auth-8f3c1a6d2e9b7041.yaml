@@ -1,0 +1,7 @@
+---
+fixes:
+  - |
+    Creating a client with a ``session`` together with target cloud options
+    (``target_auth_url`` ...) failed with ``HTTPClient() got multiple values
+    for keyword argument 'session'``. The given session is now used, and
+    only the target cloud is authenticated.

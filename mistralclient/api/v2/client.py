@@ -75,10 +75,15 @@ class Client(object):
         else:
             auth_response = {}
 
+        # The auth handler may return the session it created, or the one it
+        # was given. Either way it must not stay in the request parameters,
+        # which are passed to HTTPClient along with the session.
+        auth_session = auth_response.pop('session', None)
+
         if session is None:
             # If the session was None and we're using keystone auth, it will be
             # created by the auth_handler.
-            session = auth_response.pop('session', None)
+            session = auth_session
 
         req.update(auth_response)
 

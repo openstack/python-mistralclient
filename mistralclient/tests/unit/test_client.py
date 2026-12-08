@@ -112,6 +112,50 @@ class BaseClientTest(base.BaseTestCase):
     @mock.patch('keystoneauth1.identity.generic.Password')
     @mock.patch('keystoneauth1.session.Session')
     @mock.patch('mistralclient.api.httpclient.HTTPClient')
+    def test_target_parameters_with_given_session(
+        self,
+        http_client_mock,
+        session_mock,
+        password_mock
+    ):
+        # A caller authenticated on its own gives its session; only the
+        # target cloud is authenticated by the Keystone plugin.
+        given_session = mock.MagicMock()
+        target_session = mock.MagicMock()
+        session_mock.side_effect = [target_session]
+        target_auth = mock.MagicMock()
+        target_auth._plugin.auth_url = AUTH_HTTP_URL_v3
+        password_mock.side_effect = [target_auth]
+
+        target_session.get_project_id = mock.Mock(return_value='projectid')
+        target_session.get_user_id = mock.Mock(return_value='userid')
+        target_session.get_auth_headers = mock.Mock(return_value={
+            'X-Auth-Token': 'authtoken'
+        })
+
+        client.client(
+            mistral_url=MISTRAL_HTTP_URL,
+            session=given_session,
+            auth_token='token',
+            target_username='tmistral',
+            target_project_name='tmistralp',
+            target_auth_url=AUTH_HTTP_URL_v3,
+            target_api_key='tpassword',
+            target_user_domain_name='Default',
+            target_project_domain_name='Default',
+        )
+
+        self.assertEqual(1, http_client_mock.call_count)
+
+        kwargs = http_client_mock.call_args[1]
+
+        self.assertIs(given_session, kwargs['session'])
+        self.assertEqual('token', kwargs['auth_token'])
+        self.assertEqual('authtoken', kwargs['target_auth_token'])
+
+    @mock.patch('keystoneauth1.identity.generic.Password')
+    @mock.patch('keystoneauth1.session.Session')
+    @mock.patch('mistralclient.api.httpclient.HTTPClient')
     def test_target_parameters_processed(
         self,
         http_client_mock,
