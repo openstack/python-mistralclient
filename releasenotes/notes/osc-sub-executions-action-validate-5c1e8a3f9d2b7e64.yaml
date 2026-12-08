@@ -1,0 +1,7 @@
+---
+features:
+  - |
+    New OpenStack client commands that were only available in the
+    deprecated ``mistral`` command: ``openstack workflow execution
+    sub-execution list``, ``openstack task execution sub-execution list``
+    and ``openstack action definition validate``.

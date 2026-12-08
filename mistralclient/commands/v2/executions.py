@@ -635,6 +635,7 @@ class SubExecutionsBaseLister(cliff_lister):
 
 
 class SubExecutionsLister(SubExecutionsBaseLister):
+    """List the sub-executions of a workflow execution."""
 
     def _get_format_function(self):
         return ExecutionFormatter.format_list

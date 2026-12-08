@@ -83,12 +83,14 @@ workflow_execution_output_show = "mistralclient.commands.v2.executions:GetOutput
 workflow_execution_params_show = "mistralclient.commands.v2.executions:GetParams"
 workflow_execution_report_show = "mistralclient.commands.v2.executions:GetReport"
 workflow_execution_published_show = "mistralclient.commands.v2.executions:GetPublished"
+workflow_execution_sub-execution_list = "mistralclient.commands.v2.executions:SubExecutionsLister"
 
 task_execution_list = "mistralclient.commands.v2.tasks:List"
 task_execution_show = "mistralclient.commands.v2.tasks:Get"
 task_execution_published_show = "mistralclient.commands.v2.tasks:GetPublished"
 task_execution_result_show = "mistralclient.commands.v2.tasks:GetResult"
 task_execution_rerun = "mistralclient.commands.v2.tasks:Rerun"
+task_execution_sub-execution_list = "mistralclient.commands.v2.tasks:SubExecutionsLister"
 
 action_definition_list = "mistralclient.commands.v2.actions:List"
 action_definition_show = "mistralclient.commands.v2.actions:Get"
@@ -96,6 +98,7 @@ action_definition_create = "mistralclient.commands.v2.actions:Create"
 action_definition_delete = "mistralclient.commands.v2.actions:Delete"
 action_definition_update = "mistralclient.commands.v2.actions:Update"
 action_definition_definition_show = "mistralclient.commands.v2.actions:GetDefinition"
+action_definition_validate = "mistralclient.commands.v2.actions:Validate"
 
 cron_trigger_list = "mistralclient.commands.v2.cron_triggers:List"
 cron_trigger_show = "mistralclient.commands.v2.cron_triggers:Get"

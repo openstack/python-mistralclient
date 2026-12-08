@@ -221,6 +221,7 @@ class Rerun(command.ShowOne):
 
 
 class SubExecutionsLister(executions.SubExecutionsBaseLister):
+    """List the sub-executions of a task execution."""
 
     def _get_format_function(self):
         return executions.ExecutionFormatter.format_list
