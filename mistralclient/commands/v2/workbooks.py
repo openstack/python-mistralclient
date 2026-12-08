@@ -214,12 +214,21 @@ class GetDefinition(command.Command):
         parser = super(GetDefinition, self).get_parser(prog_name)
 
         parser.add_argument('name', help='Workbook name')
+        parser.add_argument(
+            '--namespace',
+            nargs='?',
+            default='',
+            help="Namespace to get the workbook from."
+        )
 
         return parser
 
     def take_action(self, parsed_args):
         mistral_client = self.app.client_manager.workflow_engine
-        definition = mistral_client.workbooks.get(parsed_args.name).definition
+        definition = mistral_client.workbooks.get(
+            parsed_args.name,
+            parsed_args.namespace
+        ).definition
 
         self.app.stdout.write(definition or "\n")
 

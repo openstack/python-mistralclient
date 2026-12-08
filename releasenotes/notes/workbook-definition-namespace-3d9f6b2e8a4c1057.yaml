@@ -1,0 +1,5 @@
+---
+fixes:
+  - |
+    ``openstack workbook definition show`` has a new ``--namespace`` option.
+    The definition of a workbook in a namespace could not be shown before.

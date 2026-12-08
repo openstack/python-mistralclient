@@ -138,6 +138,18 @@ class TestCLIWorkbooksV2(base.BaseCommandTest):
         self.call(workbook_cmd.GetDefinition, app_args=['name'])
 
         self.app.stdout.write.assert_called_with(WB_DEF)
+        self.client.workbooks.get.assert_called_once_with('name', '')
+
+    def test_get_definition_with_namespace(self):
+        self.client.workbooks.get.return_value = WORKBOOK_WITH_DEF
+
+        self.call(
+            workbook_cmd.GetDefinition,
+            app_args=['name', '--namespace', 'ns1']
+        )
+
+        self.app.stdout.write.assert_called_with(WB_DEF)
+        self.client.workbooks.get.assert_called_once_with('name', 'ns1')
 
     @mock.patch('argparse.open', create=True)
     def test_validate(self, mock_open):
