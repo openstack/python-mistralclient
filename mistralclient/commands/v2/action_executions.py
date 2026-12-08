@@ -132,6 +132,13 @@ class Create(command.ShowOne):
             default='',
             help="Namespace of the action(s).",
         )
+        parser.add_argument(
+            '-d',
+            '--description',
+            dest='description',
+            help='Action execution description. Only kept when the result '
+                 'is saved (--save-result).'
+        )
 
         return parser
 
@@ -158,6 +165,7 @@ class Create(command.ShowOne):
             parsed_args.name,
             action_input,
             namespace=parsed_args.namespace,
+            description=parsed_args.description,
             **params
         )
 

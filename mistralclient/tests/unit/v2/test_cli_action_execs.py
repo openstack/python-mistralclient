@@ -75,6 +75,20 @@ class TestCLIActionExecutions(base.BaseCommandTest):
             jsonutils.loads(self.app.stdout.write.call_args[0][0])
         )
 
+    def test_create_with_description(self):
+        (self.client.action_executions.create.
+            return_value) = ACTION_EX_WITH_OUTPUT
+
+        self.call(
+            action_ex_cmd.Create,
+            app_args=['some', '--save-result', '-d', 'my description']
+        )
+
+        self.assertEqual(
+            'my description',
+            self.client.action_executions.create.call_args[1]['description']
+        )
+
     def test_create_save_result(self):
         (self.client.action_executions.create.
             return_value) = ACTION_EX_WITH_OUTPUT

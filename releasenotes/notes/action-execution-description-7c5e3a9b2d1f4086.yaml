@@ -1,0 +1,6 @@
+---
+features:
+  - |
+    ``openstack action execution run`` has a new ``--description`` option,
+    and ``action_executions.create()`` a matching ``description`` argument.
+    The Mistral API keeps the description when the result is saved.

@@ -12,6 +12,8 @@
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
 
+from oslo_serialization import jsonutils
+
 from mistralclient.api.v2 import action_executions
 from mistralclient.tests.unit.v2 import base
 
@@ -49,6 +51,22 @@ class TestActionExecutions(base.BaseClientV2Test):
         ).to_dict(), action_execution.to_dict())
 
         self.assertEqual(body, self.requests_mock.last_request.json())
+
+    def test_create_with_description(self):
+        self.requests_mock.post(self.TEST_URL + URL_TEMPLATE,
+                                json=ACTION_EXEC,
+                                status_code=201)
+
+        self.action_executions.create(
+            'my_action_execution',
+            description='my description',
+            save_result=True
+        )
+
+        body = self.requests_mock.last_request.json()
+
+        self.assertEqual('my description', body['description'])
+        self.assertNotIn('description', jsonutils.loads(body['params']))
 
     def test_update(self):
         url = self.TEST_URL + URL_TEMPLATE_ID % ACTION_EXEC['id']

@@ -25,10 +25,14 @@ class ActionExecution(base.Resource):
 class ActionExecutionManager(base.ResourceManager):
     resource_class = ActionExecution
 
-    def create(self, name, input=None, namespace='', **params):
+    def create(self, name, input=None, namespace='', description=None,
+               **params):
         self._ensure_not_empty(name=name)
 
         data = {'name': name}
+
+        if description:
+            data['description'] = description
 
         if input:
             data['input'] = jsonutils.dumps(input)
