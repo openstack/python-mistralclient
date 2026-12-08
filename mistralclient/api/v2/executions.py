@@ -30,12 +30,36 @@ class ExecutionManager(base.ResourceManager):
 
     def create(self, wf_identifier='', namespace='',
                workflow_input=None, description='', source_execution_id=None,
-               **params):
+               execution_id=None, **params):
+        """Create a workflow execution.
+
+        :param wf_identifier: Name or UUID of the workflow to run. Optional
+            if source_execution_id is given.
+        :param namespace: Namespace of the workflow.
+        :param workflow_input: Workflow input, as a dict or a JSON string.
+        :param description: Description of the execution.
+        :param source_execution_id: UUID of an execution to copy the
+            workflow, input and params from.
+        :param execution_id: Optional UUID to give to the new execution. If
+            an execution with this ID already exists, the API returns it
+            instead of starting a new one, which makes retries safe.
+        :param params: Other keyword arguments, sent as the execution
+            params (for example env or task_name).
+        """
         self._ensure_not_empty(
             workflow_identifier=wf_identifier or source_execution_id
         )
 
         data = {'description': description}
+
+        if execution_id:
+            if not uuidutils.is_uuid_like(execution_id):
+                raise base.APIException(
+                    400,
+                    'Execution ID must be a UUID: %s' % execution_id
+                )
+
+            data['id'] = execution_id
 
         if uuidutils.is_uuid_like(source_execution_id):
             data.update({'source_execution_id': source_execution_id})

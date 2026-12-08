@@ -146,6 +146,29 @@ class TestExecutionsV2(base.BaseClientV2Test):
 
         self.assertDictEqual(body, self.requests_mock.last_request.json())
 
+    def test_create_with_execution_id(self):
+        self.requests_mock.post(self.TEST_URL + URL_TEMPLATE,
+                                json=EXEC,
+                                status_code=201)
+
+        self.executions.create(
+            EXEC['workflow_id'],
+            execution_id='123e4567-e89b-12d3-a456-426655440000'
+        )
+
+        body = self.requests_mock.last_request.json()
+
+        self.assertEqual('123e4567-e89b-12d3-a456-426655440000', body['id'])
+        self.assertNotIn('params', body)
+
+    def test_create_with_invalid_execution_id(self):
+        self.assertRaises(
+            api_base.APIException,
+            self.executions.create,
+            EXEC['workflow_id'],
+            execution_id='not-a-uuid'
+        )
+
     def test_create_failure1(self):
         self.requests_mock.post(self.TEST_URL + URL_TEMPLATE,
                                 json=EXEC,

@@ -200,6 +200,13 @@ class Create(command.ShowOne):
                  "a new workflow execution based on the previously successful "
                  "executed workflow. Example: mistral execution-create -s "
                  "123e4567-e89b-12d3-a456-426655440000")
+        parser.add_argument(
+            '--id',
+            dest='execution_id',
+            help='UUID to give to the new execution. If an execution with '
+                 'this ID already exists, it is returned instead of starting '
+                 'a new one, which makes retries safe.'
+        )
 
         return parser
 
@@ -215,6 +222,9 @@ class Create(command.ShowOne):
             params = {}
 
         mistral_client = self.app.client_manager.workflow_engine
+
+        if parsed_args.execution_id:
+            params['execution_id'] = parsed_args.execution_id
 
         execution = mistral_client.executions.create(
             parsed_args.workflow_identifier,

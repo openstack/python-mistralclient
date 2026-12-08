@@ -140,6 +140,19 @@ class TestCLIExecutionsV2(base.BaseCommandTest):
 
         self.assertEqual(EX_RESULT, result[1])
 
+    def test_create_with_id(self):
+        self.client.executions.create.return_value = EXEC
+
+        self.call(
+            execution_cmd.Create,
+            app_args=['some', '--id', '123e4567-e89b-12d3-a456-426655440000']
+        )
+
+        self.assertEqual(
+            '123e4567-e89b-12d3-a456-426655440000',
+            self.client.executions.create.call_args[1]['execution_id']
+        )
+
     def test_update_state(self):
         states = ['RUNNING', 'SUCCESS', 'PAUSED', 'ERROR', 'CANCELLED']
 

@@ -1,0 +1,8 @@
+---
+features:
+  - |
+    ``openstack workflow execution create`` has a new ``--id`` option, and
+    ``executions.create()`` a matching ``execution_id`` argument, to give
+    the new execution a chosen UUID. If an execution with this ID already
+    exists, the Mistral API returns it instead of starting a new one, so a
+    create request can be retried safely.
