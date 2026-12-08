@@ -1,0 +1,9 @@
+---
+features:
+  - |
+    The maintenance mode of the workflow engine can now be shown and set
+    with the new ``openstack workflow engine maintenance show`` and
+    ``openstack workflow engine maintenance set --status {PAUSED,RUNNING}``
+    commands, and the ``maintenance`` client manager. Setting ``PAUSED``
+    pauses all running workflow executions of all projects; ``RUNNING``
+    resumes them. Both are admin only by default.

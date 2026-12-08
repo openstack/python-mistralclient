@@ -26,6 +26,7 @@ from mistralclient.api.v2 import dynamic_actions
 from mistralclient.api.v2 import environments
 from mistralclient.api.v2 import event_triggers
 from mistralclient.api.v2 import executions
+from mistralclient.api.v2 import maintenance
 from mistralclient.api.v2 import members
 from mistralclient.api.v2 import tasks
 from mistralclient.api.v2 import workbooks
@@ -53,6 +54,7 @@ class Client(object):
         'members': members.MemberManager,
         'code_sources': code_sources.CodeSourceManager,
         'dynamic_actions': dynamic_actions.DynamicActionManager,
+        'maintenance': maintenance.MaintenanceManager,
         }
 
     def __init__(self, auth_type='keystone', **kwargs):

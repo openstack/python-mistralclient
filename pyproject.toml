@@ -132,6 +132,9 @@ dynamic_action_create = "mistralclient.commands.v2.dynamic_actions:Create"
 dynamic_action_delete = "mistralclient.commands.v2.dynamic_actions:Delete"
 dynamic_action_update = "mistralclient.commands.v2.dynamic_actions:Update"
 
+workflow_engine_maintenance_show = "mistralclient.commands.v2.maintenance:Get"
+workflow_engine_maintenance_set = "mistralclient.commands.v2.maintenance:Set"
+
 [project.entry-points."mistralclient.auth"]
 # Standard Keystone authentication.
 keystone = "mistralclient.auth.keystone:KeystoneAuthHandler"
