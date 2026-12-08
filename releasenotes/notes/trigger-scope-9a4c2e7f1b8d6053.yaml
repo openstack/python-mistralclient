@@ -1,0 +1,8 @@
+---
+features:
+  - |
+    Cron triggers and event triggers can now be made public. ``openstack cron
+    trigger create`` and ``openstack event trigger create`` have a new
+    ``--public`` option, ``openstack event trigger update`` has new
+    ``--public`` and ``--private`` options, and the matching client methods
+    accept a ``scope`` argument. Both commands also show a new Scope column.

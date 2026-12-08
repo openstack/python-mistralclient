@@ -30,6 +30,7 @@ TRIGGER_DICT = {
     'exchange': 'dummy_exchange',
     'topic': 'dummy_topic',
     'event': 'event.dummy',
+    'scope': 'private',
     'created_at': '1',
     'updated_at': '1'
 }
@@ -54,9 +55,34 @@ class TestCLITriggersV2(base.BaseCommandTest):
         self.assertEqual(
             (
                 '456', 'my_trigger', '123e4567-e89b-12d3-a456-426655440000',
-                {}, 'dummy_exchange', 'dummy_topic', 'event.dummy', '1', '1'
+                {}, 'dummy_exchange', 'dummy_topic', 'event.dummy', 'private',
+                '1', '1'
             ),
             result[1]
+        )
+
+    def test_create_public(self):
+        self.client.event_triggers.create.return_value = TRIGGER
+
+        self.call(
+            event_triggers_cmd.Create,
+            app_args=['my_trigger', '123e4567-e89b-12d3-a456-426655440000',
+                      'dummy_exchange', 'dummy_topic', 'event.dummy',
+                      '--public']
+        )
+
+        self.assertEqual(
+            'public',
+            self.client.event_triggers.create.call_args[1]['scope']
+        )
+
+    def test_update_scope(self):
+        self.client.event_triggers.update.return_value = TRIGGER
+
+        self.call(event_triggers_cmd.Update, app_args=['456', '--public'])
+
+        self.client.event_triggers.update.assert_called_once_with(
+            '456', scope='public'
         )
 
     def test_update(self):
@@ -100,7 +126,8 @@ class TestCLITriggersV2(base.BaseCommandTest):
         self.assertEqual(
             [(
                 '456', 'my_trigger', '123e4567-e89b-12d3-a456-426655440000',
-                {}, 'dummy_exchange', 'dummy_topic', 'event.dummy', '1', '1'
+                {}, 'dummy_exchange', 'dummy_topic', 'event.dummy', 'private',
+                '1', '1'
             )],
             result[1]
         )
@@ -113,7 +140,8 @@ class TestCLITriggersV2(base.BaseCommandTest):
         self.assertEqual(
             (
                 '456', 'my_trigger', '123e4567-e89b-12d3-a456-426655440000',
-                {}, 'dummy_exchange', 'dummy_topic', 'event.dummy', '1', '1'
+                {}, 'dummy_exchange', 'dummy_topic', 'event.dummy', 'private',
+                '1', '1'
             ),
             result[1]
         )

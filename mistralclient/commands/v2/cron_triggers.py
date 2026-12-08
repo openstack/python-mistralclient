@@ -32,6 +32,7 @@ class CronTriggerFormatter(base.MistralFormatter):
         # TODO(rakhmerov): Add 'Workflow input' column.
         ('next_execution_time', 'Next execution time'),
         ('remaining_executions', 'Remaining executions'),
+        ('scope', 'Scope'),
         ('created_at', 'Created at'),
         ('updated_at', 'Updated at')
     ]
@@ -53,6 +54,7 @@ class CronTriggerFormatter(base.MistralFormatter):
                 # TODo(rakhmerov): Add 'wf_input' here.
                 trigger.next_execution_time,
                 trigger.remaining_executions,
+                getattr(trigger, 'scope', None),
                 trigger.created_at,
             )
 
@@ -150,6 +152,11 @@ class Create(command.ShowOne):
             action='store_true',
             help="All times specified should be treated as UTC"
         )
+        parser.add_argument(
+            '--public',
+            action='store_true',
+            help='With this flag the cron trigger will be marked as "public".'
+        )
 
         return parser
 
@@ -188,6 +195,11 @@ class Create(command.ShowOne):
             first_time = self._convert_time_string_to_utc(
                 parsed_args.first_time)
 
+        kwargs = {}
+
+        if parsed_args.public:
+            kwargs['scope'] = 'public'
+
         trigger = mistral_client.cron_triggers.create(
             parsed_args.name,
             parsed_args.workflow_identifier,
@@ -195,7 +207,8 @@ class Create(command.ShowOne):
             wf_params,
             parsed_args.pattern,
             first_time,
-            parsed_args.count
+            parsed_args.count,
+            **kwargs
         )
 
         return CronTriggerFormatter.format(trigger)

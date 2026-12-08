@@ -25,7 +25,7 @@ class EventTriggerManager(base.ResourceManager):
     resource_class = EventTrigger
 
     def create(self, name, workflow_id, exchange, topic, event,
-               workflow_input=None, workflow_params=None):
+               workflow_input=None, workflow_params=None, scope=None):
         self._ensure_not_empty(
             name=name,
             workflow_id=workflow_id
@@ -45,10 +45,13 @@ class EventTriggerManager(base.ResourceManager):
         if workflow_params:
             data.update({'workflow_params': jsonutils.dumps(workflow_params)})
 
+        if scope:
+            data['scope'] = scope
+
         return self._create('/event_triggers', data)
 
     def update(self, id, name=None, workflow_id=None, workflow_input=None,
-               workflow_params=None):
+               workflow_params=None, scope=None):
         """Update an event trigger.
 
         Only the fields that are given (not None) are sent, and at least
@@ -71,11 +74,14 @@ class EventTriggerManager(base.ResourceManager):
         if workflow_params is not None:
             data['workflow_params'] = jsonutils.dumps(workflow_params)
 
+        if scope:
+            data['scope'] = scope
+
         if not data:
             raise base.APIException(
                 400,
                 'Nothing to update: provide at least one of name, '
-                'workflow_id, workflow_input or workflow_params.'
+                'workflow_id, workflow_input, workflow_params or scope.'
             )
 
         return self._update('/event_triggers/%s' % id, data)

@@ -27,7 +27,7 @@ class CronTriggerManager(base.ResourceManager):
 
     def create(self, name, workflow_identifier, workflow_input=None,
                workflow_params=None, pattern=None,
-               first_time=None, count=None):
+               first_time=None, count=None, scope=None):
         self._ensure_not_empty(
             name=name,
             workflow_identifier=workflow_identifier
@@ -50,6 +50,9 @@ class CronTriggerManager(base.ResourceManager):
 
         if workflow_params:
             data.update({'workflow_params': jsonutils.dumps(workflow_params)})
+
+        if scope:
+            data['scope'] = scope
 
         return self._create('/cron_triggers', data)
 

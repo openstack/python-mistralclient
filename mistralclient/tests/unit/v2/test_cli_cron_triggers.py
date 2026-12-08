@@ -29,6 +29,7 @@ TRIGGER_DICT = {
     'pattern': '* * * * *',
     'next_execution_time': '4242-12-20 13:37',
     'remaining_executions': 5,
+    'scope': 'private',
     'created_at': '1',
     'updated_at': '1'
 }
@@ -55,7 +56,7 @@ class TestCLITriggersV2(base.BaseCommandTest):
         self.assertEqual(
             (
                 'my_trigger', 'flow1', {}, '* * * * *',
-                '4242-12-20 13:37', 5, '1', '1'
+                '4242-12-20 13:37', 5, 'private', '1', '1'
             ),
             result[1]
         )
@@ -81,7 +82,7 @@ class TestCLITriggersV2(base.BaseCommandTest):
         self.assertEqual(
             (
                 'my_trigger', 'flow1', {}, '* * * * *',
-                '4242-12-20 13:37', 5, '1', '1'
+                '4242-12-20 13:37', 5, 'private', '1', '1'
             ),
             result[1]
         )
@@ -137,6 +138,22 @@ class TestCLITriggersV2(base.BaseCommandTest):
 
         self.assertEqual(expected_time, utc_value)
 
+    @mock.patch('argparse.open', create=True)
+    def test_create_public(self, mock_open):
+        self.client.cron_triggers.create.return_value = TRIGGER
+        mock_open.return_value = mock.MagicMock(spec=open)
+
+        self.call(
+            cron_triggers_cmd.Create,
+            app_args=['my_trigger', 'flow1', '--pattern', '* * * * *',
+                      '--utc', '--public']
+        )
+
+        self.assertEqual(
+            'public',
+            self.client.cron_triggers.create.call_args[1]['scope']
+        )
+
     def test_list(self):
         self.client.cron_triggers.list.return_value = [TRIGGER]
 
@@ -145,7 +162,7 @@ class TestCLITriggersV2(base.BaseCommandTest):
         self.assertEqual(
             [(
                 'my_trigger', 'flow1', {}, '* * * * *',
-                '4242-12-20 13:37', 5, '1', '1'
+                '4242-12-20 13:37', 5, 'private', '1', '1'
             )],
             result[1]
         )
@@ -158,7 +175,7 @@ class TestCLITriggersV2(base.BaseCommandTest):
         self.assertEqual(
             (
                 'my_trigger', 'flow1', {}, '* * * * *',
-                '4242-12-20 13:37', 5, '1', '1'
+                '4242-12-20 13:37', 5, 'private', '1', '1'
             ),
             result[1]
         )

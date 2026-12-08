@@ -37,6 +37,33 @@ class TestEventTriggersV2(base.BaseClientV2Test):
 
         self.event_triggers = self._client.event_triggers
 
+    def test_create_with_scope(self):
+        self.requests_mock.post(self.TEST_URL + URL_TEMPLATE,
+                                status_code=201, json=TRIGGER)
+
+        self.event_triggers.create(
+            TRIGGER['name'], TRIGGER['workflow_id'], TRIGGER['exchange'],
+            TRIGGER['topic'], TRIGGER['event'], scope='public'
+        )
+
+        self.assertEqual(
+            'public',
+            self.requests_mock.last_request.json()['scope']
+        )
+
+    def test_update_scope(self):
+        self.requests_mock.put(
+            self.TEST_URL + URL_TEMPLATE_ID % TRIGGER['id'],
+            json=TRIGGER
+        )
+
+        self.event_triggers.update(TRIGGER['id'], scope='private')
+
+        self.assertEqual(
+            {'scope': 'private'},
+            self.requests_mock.last_request.json()
+        )
+
     def test_update(self):
         self.requests_mock.put(
             self.TEST_URL + URL_TEMPLATE_ID % TRIGGER['id'],

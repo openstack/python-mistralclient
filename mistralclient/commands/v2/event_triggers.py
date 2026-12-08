@@ -28,6 +28,7 @@ class EventTriggerFormatter(base.MistralFormatter):
         ('exchange', 'Exchange'),
         ('topic', 'Topic'),
         ('event', 'Event'),
+        ('scope', 'Scope'),
         ('created_at', 'Created at'),
         ('updated_at', 'Updated at')
     ]
@@ -43,6 +44,7 @@ class EventTriggerFormatter(base.MistralFormatter):
                 trigger.exchange,
                 trigger.topic,
                 trigger.event,
+                getattr(trigger, 'scope', None),
                 trigger.created_at,
             )
 
@@ -122,6 +124,13 @@ class Create(command.ShowOne):
         parser.add_argument('--params',
                             help='Workflow params')
 
+        parser.add_argument(
+            '--public',
+            action='store_true',
+            help='With this flag the event trigger will be marked as '
+                 '"public".'
+        )
+
         return parser
 
     @staticmethod
@@ -137,6 +146,11 @@ class Create(command.ShowOne):
         wf_input = self._get_json_string_or_dict(parsed_args.workflow_input)
         wf_params = self._get_json_string_or_dict(parsed_args.params)
 
+        kwargs = {}
+
+        if parsed_args.public:
+            kwargs['scope'] = 'public'
+
         trigger = mistral_client.event_triggers.create(
             parsed_args.name,
             parsed_args.workflow_id,
@@ -145,6 +159,7 @@ class Create(command.ShowOne):
             parsed_args.event,
             wf_input,
             wf_params,
+            **kwargs
         )
 
         return EventTriggerFormatter.format(trigger)
@@ -169,6 +184,22 @@ class Update(command.ShowOne):
         parser.add_argument('--params',
                             help='New workflow params (JSON string or file)')
 
+        scope_group = parser.add_mutually_exclusive_group()
+        scope_group.add_argument(
+            '--public',
+            dest='scope',
+            action='store_const',
+            const='public',
+            help='Mark the event trigger as "public".'
+        )
+        scope_group.add_argument(
+            '--private',
+            dest='scope',
+            action='store_const',
+            const='private',
+            help='Mark the event trigger as "private".'
+        )
+
         return parser
 
     def take_action(self, parsed_args):
@@ -190,10 +221,13 @@ class Update(command.ShowOne):
         if parsed_args.params is not None:
             kwargs['workflow_params'] = utils.load_json(parsed_args.params)
 
+        if parsed_args.scope:
+            kwargs['scope'] = parsed_args.scope
+
         if not kwargs:
             raise RuntimeError(
                 'Nothing to update: provide at least one of --name, '
-                '--workflow-id, --input or --params.'
+                '--workflow-id, --input, --params, --public or --private.'
             )
 
         trigger = mistral_client.event_triggers.update(
