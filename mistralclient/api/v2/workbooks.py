@@ -73,6 +73,7 @@ class WorkbookManager(base.ResourceManager):
             limit=limit,
             sort_keys=sort_keys,
             sort_dirs=sort_dirs,
+            fields=fields,
             filters=filters,
             namespace=namespace
         )

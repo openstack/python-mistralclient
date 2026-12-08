@@ -1,0 +1,6 @@
+---
+fixes:
+  - |
+    ``workbooks.list()`` ignored its ``fields`` argument, so ``openstack
+    workbook list`` downloaded the full definition of every workbook only
+    to display a few columns. The requested fields are now sent to the API.

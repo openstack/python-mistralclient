@@ -157,6 +157,19 @@ class TestWorkbooksV2(base.BaseClientV2Test):
             wb.to_dict()
         )
 
+    def test_list_with_fields(self):
+        self.requests_mock.get(
+            self.TEST_URL + URL_TEMPLATE,
+            json={'workbooks': [WORKBOOK]}
+        )
+
+        self.workbooks.list(fields=['name', 'namespace'])
+
+        self.assertEqual(
+            ['name,namespace'],
+            self.requests_mock.last_request.qs['fields']
+        )
+
     def test_get(self):
         self.requests_mock.get(
             self.TEST_URL + URL_TEMPLATE_NAME % 'wb',
