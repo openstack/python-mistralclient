@@ -21,6 +21,7 @@ import requests
 from requests_mock.contrib import fixture as rm_fixture
 
 from mistralclient.standalone import shell
+from mistralclient import target
 
 URL = 'http://mistral.example.com:8989/v2'
 
@@ -28,8 +29,8 @@ ENV_VARS = (
     'MISTRAL_URL', 'OS_MISTRAL_URL', 'MISTRAL_AUTH_TYPE', 'MISTRAL_AUTH_TOKEN',
     'MISTRAL_INSECURE', 'MISTRAL_CACERT', 'OS_PROFILE', 'KEYCLOAK_URL',
     'KEYCLOAK_REALM', 'OPENID_CLIENT_ID', 'OPENID_CLIENT_SECRET',
-    'MISTRAL_USERNAME', 'MISTRAL_PASSWORD', 'OS_TARGET_INSECURE',
-) + tuple(option[3] for option in shell.TARGET_OPTIONS)
+    'MISTRAL_USERNAME', 'MISTRAL_PASSWORD',
+) + target.ENV_VARS
 
 
 def _clean_env(test):

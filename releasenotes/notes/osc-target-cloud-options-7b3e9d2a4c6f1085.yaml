@@ -1,0 +1,7 @@
+---
+features:
+  - |
+    The OpenStack client plugin now has the ``--os-target-*`` options (or
+    ``OS_TARGET_*`` variables), the same as ``mistral-standalone``, to run
+    the OpenStack actions of a workflow on a target cloud. Before, they were
+    only available in the deprecated ``mistral`` command.
