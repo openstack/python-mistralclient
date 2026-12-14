@@ -42,8 +42,6 @@ TARGET_OPTIONS = (
      'Project domain ID on the target cloud.'),
     ('region-name', 'target_region_name', 'target_region_name',
      'OS_TARGET_REGION_NAME', 'Region name of the target cloud.'),
-    ('cacert', 'target_cacert', 'target_cacert',
-     'OS_TARGET_CACERT', 'CA certificate bundle of the target cloud.'),
 )
 
 ENV_VARS = tuple(option[3] for option in TARGET_OPTIONS) + (

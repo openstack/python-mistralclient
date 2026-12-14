@@ -154,11 +154,9 @@ class KeystoneAuthHandler(mistral_auth.AuthHandler):
 
             if target_auth:
 
-                # target cacert and insecure
-                cacert = target_req.get('cacert')
                 insecure = target_req.get('insecure')
 
-                verify = self._verification_needed(cacert, insecure)
+                verify = self._verification_needed(None, insecure)
 
                 target_session = ks_session.Session(
                     auth=target_auth,

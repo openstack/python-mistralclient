@@ -155,10 +155,6 @@ cloud options work with all the auth types, ``keycloak-oidc`` included.
 ``--os-target-region-name <name>`` (``OS_TARGET_REGION_NAME``)
     Region of the target cloud.
 
-``--os-target-cacert <file>`` (``OS_TARGET_CACERT``)
-    CA certificate bundle used to verify the TLS certificate of the target
-    cloud.
-
 ``--os-target-insecure`` (``OS_TARGET_INSECURE``)
     Do not verify the TLS certificate of the target cloud. Off by default.
 
