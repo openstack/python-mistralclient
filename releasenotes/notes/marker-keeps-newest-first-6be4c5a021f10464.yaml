@@ -1,0 +1,13 @@
+---
+fixes:
+  - |
+    Execution, task and action execution lists given ``--marker`` now keep
+    the default newest-first order. Before, the next page was sorted oldest
+    first, so paging from a default list did not continue it. These lists
+    show the oldest entry of the page first: pass its ID as ``--marker`` to
+    get the next, older page.
+upgrade:
+  - |
+    On execution, task and action execution lists, ``--marker`` without
+    ``--oldest`` now returns the entries older than the marker, not the
+    newer ones. Add ``--oldest`` to get the previous behaviour.

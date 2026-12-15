@@ -369,6 +369,18 @@ class TestCLIExecutionsV2(base.BaseCommandTest):
             task=None
         )
 
+        self.call(execution_cmd.List, app_args=['--marker', 'abc'])
+
+        self.client.executions.list.assert_called_with(
+            fields=execution_cmd.ExecutionFormatter.fields(),
+            limit=100,
+            marker='abc',
+            nulls='',
+            sort_dirs='desc',
+            sort_keys='created_at',
+            task=None
+        )
+
         self.call(
             execution_cmd.List,
             app_args=[

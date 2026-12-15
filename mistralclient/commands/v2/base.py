@@ -149,8 +149,8 @@ class MistralExecutionLister(MistralLister, metaclass=abc.ABCMeta):
         f = self._get_format_function()
 
         reverse_results = False
-        if (parsed_args.marker == '' and parsed_args.sort_dirs == 'asc' and
-            parsed_args.sort_keys == 'created_at' and
+        if (parsed_args.sort_dirs == 'asc' and
+                parsed_args.sort_keys == 'created_at' and
                 not parsed_args.oldest):
             reverse_results = True
             parsed_args.sort_dirs = 'desc'

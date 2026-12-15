@@ -847,7 +847,7 @@ class ExecutionCLITests(base_v2.MistralClientTestBase):
         wf_execs = self.mistral_cli(
             True,
             'execution-list',
-            params="--marker %s" % not_expected
+            params="--oldest --marker %s" % not_expected
         )
 
         # Check if we have correct ex ID
