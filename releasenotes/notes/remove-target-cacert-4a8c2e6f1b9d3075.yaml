@@ -1,0 +1,9 @@
+---
+upgrade:
+  - |
+    The ``--os-target_cacert`` option (or ``OS_TARGET_CACERT`` variable) of
+    the deprecated ``mistral`` command is removed. It was only used to
+    authenticate on the target cloud from the client side: the CA
+    certificate was not sent to the Mistral server, which still had to
+    trust the target cloud on its own. ``mistral-standalone`` and the
+    OpenStack client plugin do not have this option either.

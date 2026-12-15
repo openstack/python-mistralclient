@@ -476,15 +476,6 @@ class MistralShell(app.App):
         )
 
         parser.add_argument(
-            '--os-target_cacert',
-            action='store',
-            dest='target_cacert',
-            default=env('OS_TARGET_CACERT'),
-            help='Authentication CA Certificate for target cloud'
-                 ' (Env: OS_TARGET_CACERT)'
-        )
-
-        parser.add_argument(
             '--os-target-region-name',
             action='store',
             dest='target_region_name',
@@ -658,7 +649,6 @@ class MistralShell(app.App):
             target_auth_url=self.options.target_auth_url,
             target_project_id=self.options.target_tenant_id,
             target_auth_token=self.options.target_token,
-            target_cacert=self.options.target_cacert,
             target_region_name=self.options.target_region_name,
             target_insecure=self.options.target_insecure,
             **kwargs

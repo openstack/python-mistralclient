@@ -33,13 +33,3 @@ The same with environment variables:
 Run ``openstack --help`` for the full list of ``--os-target-*`` options.
 ``mistral-standalone`` has the same ones, for Mistral deployed without
 Keystone, see :doc:`cli_usage_standalone`.
-
-Note on the --os-target-cacert option
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-The ``--os-target-cacert`` option sets a CA certificate for TLS
-communication with the Keystone service of the target cloud. The CA
-certificate file is **NOT** transferred to the Mistral server. It is the
-responsibility of the user to ensure that the certificate is accessible for
-the Mistral executor and that TLS communication is possible with the target
-cloud. For testing purposes, use the ``--os-target-insecure`` option.
