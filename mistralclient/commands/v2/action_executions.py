@@ -34,7 +34,6 @@ class ActionExecutionFormatter(base.MistralFormatter):
         ('description', 'Description'),
         ('workflow_name', 'Workflow name'),
         ('workflow_namespace', 'Workflow namespace'),
-        ('task_name', 'Task name'),
         ('task_execution_id', 'Task ID'),
         ('state', 'State'),
         ('state_info', 'State info'),
@@ -54,18 +53,12 @@ class ActionExecutionFormatter(base.MistralFormatter):
             columns = ActionExecutionFormatter.headings()
 
         if action_ex:
-            if hasattr(action_ex, 'task_name'):
-                task_name = action_ex.task_name
-            else:
-                task_name = None
-
             data = (
                 action_ex.id,
                 action_ex.name,
                 action_ex.description,
                 action_ex.workflow_name,
                 action_ex.workflow_namespace,
-                task_name,
                 action_ex.task_execution_id,
                 action_ex.state,
             )

@@ -31,7 +31,6 @@ ACTION_EX_DICT = {
     'description': 'desc',
     'workflow_name': 'thing',
     'workflow_namespace': '',
-    'task_name': 'task1',
     'task_execution_id': "1-2-3-4",
     'state': 'RUNNING',
     'state_info': 'RUNNING somehow.',
@@ -102,7 +101,7 @@ class TestCLIActionExecutions(base.BaseCommandTest):
         )
 
         self.assertEqual(
-            ('123', 'some', 'desc', 'thing', '', 'task1', '1-2-3-4', 'RUNNING',
+            ('123', 'some', 'desc', 'thing', '', '1-2-3-4', 'RUNNING',
              'RUNNING somehow.', True, '1', '1'),
             result[1]
         )
@@ -160,7 +159,6 @@ class TestCLIActionExecutions(base.BaseCommandTest):
                 action_ex_dict['description'],
                 action_ex_dict['workflow_name'],
                 action_ex_dict['workflow_namespace'],
-                action_ex_dict['task_name'],
                 action_ex_dict['task_execution_id'],
                 action_ex_dict['state'],
                 action_ex_dict['state_info'],
@@ -217,7 +215,7 @@ class TestCLIActionExecutions(base.BaseCommandTest):
         result = self.call(action_ex_cmd.List)
 
         self.assertEqual(
-            [('123', 'some', 'desc', 'thing', '', 'task1', '1-2-3-4',
+            [('123', 'some', 'desc', 'thing', '', '1-2-3-4',
               'RUNNING', True, '1', '1')],
             result[1]
         )
@@ -231,7 +229,7 @@ class TestCLIActionExecutions(base.BaseCommandTest):
 
         self.assertEqual('Output', result[0][-1])
         self.assertEqual(
-            [('123', 'some', 'desc', 'thing', '', 'task1', '1-2-3-4',
+            [('123', 'some', 'desc', 'thing', '', '1-2-3-4',
               'RUNNING', True, '1', '1', jsonutils.dumps(ACTION_EX_RESULT))],
             result[1]
         )
@@ -245,7 +243,7 @@ class TestCLIActionExecutions(base.BaseCommandTest):
         result = self.call(action_ex_cmd.Get, app_args=['id'])
 
         self.assertEqual(
-            ('123', 'some', 'desc', 'thing', '', 'task1', '1-2-3-4', 'RUNNING',
+            ('123', 'some', 'desc', 'thing', '', '1-2-3-4', 'RUNNING',
              'RUNNING somehow.', True, '1', '1'), result[1]
         )
 

@@ -1,0 +1,9 @@
+---
+fixes:
+  - |
+    Drop the ``Task name`` column of action executions. The API never fills
+    it, so it was always empty. The ``Task ID`` column gives the task.
+upgrade:
+  - |
+    Action execution commands no longer have a ``Task name`` column, so
+    ``-c "Task name"`` now fails.

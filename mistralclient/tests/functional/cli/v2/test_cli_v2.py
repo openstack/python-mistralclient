@@ -1721,11 +1721,9 @@ class ActionExecutionCLITests(base_v2.MistralClientTestBase):
 
         name = self.get_field_value(action_ex, 'Name')
         wf_name = self.get_field_value(action_ex, 'Workflow name')
-        task_name = self.get_field_value(action_ex, 'Task name')
 
         self.assertEqual('std.echo', name)
         self.assertEqual('None', wf_name)
-        self.assertEqual('None', task_name)
 
         action_exs = self.mistral_admin('action-execution-list')
 
