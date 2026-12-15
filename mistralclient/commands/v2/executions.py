@@ -527,7 +527,7 @@ class GetReport(command.Command):
     def print_report(self, report_json):
         self.print_line(
             "\nTo get more details on a task failure "
-            "run: mistral task-get <id> -c 'State info'\n"
+            "run: openstack task execution show <id> -c 'State info'\n"
         )
 
         frame_line = '=' * 30
