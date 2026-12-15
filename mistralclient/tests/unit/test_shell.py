@@ -12,8 +12,10 @@
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
 
+import io
 from unittest import mock
 
+from mistralclient import shell
 import mistralclient.tests.unit.base_shell_test as base
 
 
@@ -29,6 +31,12 @@ class TestShell(base.BaseShellTests):
             with mock.patch('mistralclient.api.client.client') as client_mock:
                 self.shell(command)
                 self.assertFalse(client_mock.called)
+
+    @mock.patch('sys.stderr', new_callable=io.StringIO)
+    @mock.patch('mistralclient.shell.MistralShell.run', return_value=0)
+    def test_main_deprecation_warning(self, run_mock, stderr_mock):
+        self.assertEqual(0, shell.main(['workbook-list']))
+        self.assertIn('mistral command is deprecated', stderr_mock.getvalue())
 
     @mock.patch('mistralclient.api.client.client')
     def test_command_no_mistral_url(self, client_mock):

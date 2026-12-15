@@ -1,0 +1,6 @@
+---
+deprecations:
+  - |
+    The deprecated ``mistral`` command now prints a deprecation warning on
+    stderr. Use ``openstack``, or ``mistral-standalone`` for Mistral deployed
+    without Keystone.

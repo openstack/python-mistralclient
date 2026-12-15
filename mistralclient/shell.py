@@ -789,6 +789,11 @@ class MistralShell(app.App):
 
 
 def main(argv=sys.argv[1:]):
+    sys.stderr.write(
+        'The mistral command is deprecated, use the openstack command, or '
+        'mistral-standalone for Mistral without Keystone.\n'
+    )
+
     return MistralShell().run(argv)
 
 
