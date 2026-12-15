@@ -426,7 +426,7 @@ class GetReport(command.Command):
             action='store_false',
             help='Not only error paths will be included.'
         )
-        parser.set_defaults(errors_only=True)
+        parser.set_defaults(errors_only=False)
 
         parser.add_argument(
             '--max-depth',

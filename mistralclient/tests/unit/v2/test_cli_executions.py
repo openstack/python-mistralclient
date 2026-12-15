@@ -454,3 +454,22 @@ class TestCLIExecutionsV2(base.BaseCommandTest):
         self.call(execution_cmd.GetParams, app_args=['id'])
 
         self.app.stdout.write.assert_called_once_with("\n")
+
+    def test_get_report(self):
+        self.client.executions.get_report.return_value = {
+            'statistics': {
+                'success_tasks_count': 1,
+                'error_tasks_count': 0,
+                'running_tasks_count': 0,
+                'idle_tasks_count': 0,
+                'paused_tasks_count': 0
+            }
+        }
+
+        for args, errors_only in (([], False), (['--errors-only'], True)):
+            self.call(execution_cmd.GetReport, app_args=['id'] + args)
+
+            self.client.executions.get_report.assert_called_with(
+                'id', errors_only=errors_only, max_depth=-1,
+                statistics_only=False
+            )

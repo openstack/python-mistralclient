@@ -1,0 +1,10 @@
+---
+fixes:
+  - |
+    ``workflow execution report show`` now includes all tasks by default, as
+    the API does. Use ``--errors-only`` to keep only the error paths; before,
+    it was the default and the flag had no effect.
+upgrade:
+  - |
+    ``workflow execution report show`` output now includes the successful
+    tasks. Add ``--errors-only`` to get the previous output.
