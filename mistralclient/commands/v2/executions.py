@@ -568,7 +568,7 @@ class GetPublished(command.Command):
         parser = super(GetPublished, self).get_parser(prog_name)
         parser.add_argument(
             'id',
-            help='Workflow ID')
+            help='Execution ID')
 
         return parser
 

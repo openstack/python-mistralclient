@@ -55,7 +55,7 @@ class CodeSourceFormatter(base.MistralFormatter):
 
 
 class List(base.MistralLister):
-    """List all workflows."""
+    """List all code sources."""
 
     supports_all_projects = True
 
@@ -149,7 +149,7 @@ class Create(command.ShowOne):
 
 
 class Delete(command.Command):
-    """Delete workflow."""
+    """Delete code source."""
 
     def get_parser(self, prog_name):
         parser = super(Delete, self).get_parser(prog_name)
@@ -182,7 +182,7 @@ class Delete(command.Command):
 
 
 class Update(command.ShowOne):
-    """Update workflow."""
+    """Update code source."""
 
     def get_parser(self, prog_name):
         parser = super(Update, self).get_parser(prog_name)
@@ -196,17 +196,17 @@ class Update(command.ShowOne):
             type=argparse.FileType('r'),
             help='Code source content'
         )
-        parser.add_argument('--id', help='Workflow ID.')
+        parser.add_argument('--id', help='Code source ID.')
         parser.add_argument(
             '--namespace',
             nargs='?',
             default='',
-            help="Namespace of the workflow.",
+            help="Namespace of the code source.",
         )
         parser.add_argument(
             '--public',
             action='store_true',
-            help='With this flag workflow will be marked as "public".'
+            help='With this flag the code source will be marked as "public".'
         )
 
         return parser
@@ -227,7 +227,7 @@ class Update(command.ShowOne):
 
 
 class GetContent(command.Command):
-    """Show workflow definition."""
+    """Show code source content."""
 
     def get_parser(self, prog_name):
         parser = super(GetContent, self).get_parser(prog_name)
