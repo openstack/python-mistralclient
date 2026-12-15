@@ -13,7 +13,9 @@
 #    limitations under the License.
 
 import copy
+from unittest import mock
 
+from mistralclient.api import base as api_base
 from mistralclient.tests.unit.v2 import base
 
 MEMBER = {
@@ -85,6 +87,28 @@ class TestWorkflowMembers(base.BaseClientV2Test):
         )
 
         self.assertIsNotNone(mb)
+
+    def test_get_own_membership(self):
+        self.requests_mock.get(self.TEST_URL + WORKFLOW_MEMBER_URL,
+                               json=MEMBER)
+        self.requests_mock.put(self.TEST_URL + WORKFLOW_MEMBER_URL,
+                               json=MEMBER)
+        http_client = self.members.http_client
+        http_client.project_id = None
+
+        self.assertRaises(
+            api_base.APIException,
+            self.members.get, MEMBER['resource_id'], MEMBER['resource_type']
+        )
+
+        http_client.session.get_project_id = mock.Mock(
+            return_value=MEMBER['member_id']
+        )
+
+        self.members.get(MEMBER['resource_id'], MEMBER['resource_type'])
+        self.members.update(MEMBER['resource_id'], MEMBER['resource_type'])
+
+        self.assertEqual(2, self.requests_mock.call_count)
 
     def test_delete(self):
         self.requests_mock.delete(self.TEST_URL + WORKFLOW_MEMBER_URL,

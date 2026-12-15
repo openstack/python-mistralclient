@@ -22,6 +22,17 @@ class Member(base.Resource):
 class MemberManager(base.ResourceManager):
     resource_class = Member
 
+    def _get_member_id(self, member_id):
+        member_id = member_id or self.http_client.project_id
+        session = self.http_client.session
+
+        if not member_id and hasattr(session, 'get_project_id'):
+            member_id = session.get_project_id()
+
+        self._ensure_not_empty(member_id=member_id)
+
+        return member_id
+
     def create(self, resource_id, resource_type, member_id):
         self._ensure_not_empty(
             resource_id=resource_id,
@@ -39,8 +50,7 @@ class MemberManager(base.ResourceManager):
 
     def update(self, resource_id, resource_type, member_id='',
                status='accepted'):
-        if not member_id:
-            member_id = self.http_client.project_id
+        member_id = self._get_member_id(member_id)
 
         url = '/%ss/%s/members/%s' % (resource_type, resource_id, member_id)
 
@@ -57,8 +67,7 @@ class MemberManager(base.ResourceManager):
             resource_type=resource_type,
         )
 
-        if not member_id:
-            member_id = self.http_client.project_id
+        member_id = self._get_member_id(member_id)
 
         url = '/%ss/%s/members/%s' % (resource_type, resource_id, member_id)
 

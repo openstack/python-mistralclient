@@ -1,0 +1,8 @@
+---
+fixes:
+  - |
+    ``resource member show`` and ``resource member update`` (and the
+    deprecated ``member-get`` and ``member-update``) without ``-m`` now use
+    the project of the authenticated session. Before, the member ID was empty
+    or ``None`` when the client was built from a keystoneauth session, and
+    the commands failed.
