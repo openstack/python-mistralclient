@@ -127,6 +127,8 @@ class Get(command.ShowOne):
 class Create(base.MistralLister):
     """Create new action."""
 
+    supports_paging = False
+
     def get_parser(self, prog_name):
         parser = super(Create, self).get_parser(prog_name)
 
@@ -203,6 +205,8 @@ class Delete(command.Command):
 
 class Update(base.MistralLister):
     """Update action."""
+
+    supports_paging = False
 
     def get_parser(self, prog_name):
         parser = super(Update, self).get_parser(prog_name)

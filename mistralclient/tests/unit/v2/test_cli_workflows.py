@@ -62,6 +62,15 @@ class TestCLIWorkflowsV2(base.BaseCommandTest):
             result[1]
         )
 
+    def test_paging_options(self):
+        for cmd, paged in ((workflow_cmd.List, True),
+                           (workflow_cmd.Create, False),
+                           (workflow_cmd.Update, False)):
+            parser = cmd(self.app, []).get_parser('')
+            options = [o for a in parser._actions for o in a.option_strings]
+
+            self.assertEqual(paged, '--marker' in options)
+
     @mock.patch('argparse.open', create=True)
     def test_create_public(self, mock_open):
         wf_public_dict = WORKFLOW_DICT.copy()

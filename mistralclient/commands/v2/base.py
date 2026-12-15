@@ -53,6 +53,7 @@ class MistralFormatter(metaclass=abc.ABCMeta):
 
 class MistralLister(command.Lister, metaclass=abc.ABCMeta):
     supports_all_projects = False
+    supports_paging = True
 
     @abc.abstractmethod
     def _get_format_function(self):
@@ -60,6 +61,16 @@ class MistralLister(command.Lister, metaclass=abc.ABCMeta):
 
     def get_parser(self, parsed_args):
         parser = super(MistralLister, self).get_parser(parsed_args)
+
+        if self.supports_all_projects:
+            parser.add_argument(
+                '--all-projects',
+                action='store_true',
+                help='List resources of all projects (admin only).'
+            )
+
+        if not self.supports_paging:
+            return parser
 
         parser.add_argument(
             '--marker',
@@ -97,13 +108,6 @@ class MistralLister(command.Lister, metaclass=abc.ABCMeta):
             action='append',
             help='Filters. Can be repeated.'
         )
-
-        if self.supports_all_projects:
-            parser.add_argument(
-                '--all-projects',
-                action='store_true',
-                help='List resources of all projects (admin only).'
-            )
 
         return parser
 

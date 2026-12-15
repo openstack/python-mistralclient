@@ -1,0 +1,11 @@
+---
+fixes:
+  - |
+    ``workflow create``, ``workflow update``, ``action definition create``,
+    ``action definition update`` and ``resource member list`` no longer
+    offer the ``--marker``, ``--limit``, ``--sort_keys``, ``--sort_dirs``
+    and ``--filter`` options, which they ignored.
+upgrade:
+  - |
+    Passing one of these options to these commands now fails with an
+    "unrecognized arguments" error instead of being ignored.

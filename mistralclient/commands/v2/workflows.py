@@ -117,6 +117,8 @@ class Get(show.ShowOne):
 class Create(base.MistralLister):
     """Create new workflow."""
 
+    supports_paging = False
+
     def get_parser(self, prog_name):
         parser = super(Create, self).get_parser(prog_name)
 
@@ -193,6 +195,8 @@ class Delete(command.Command):
 
 class Update(base.MistralLister):
     """Update workflow."""
+
+    supports_paging = False
 
     def get_parser(self, prog_name):
         parser = super(Update, self).get_parser(prog_name)

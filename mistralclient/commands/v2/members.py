@@ -55,6 +55,8 @@ class MemberFormatter(base.MistralFormatter):
 class List(base.MistralLister):
     """List all members."""
 
+    supports_paging = False
+
     def _get_format_function(self):
         return MemberFormatter.format_list
 
