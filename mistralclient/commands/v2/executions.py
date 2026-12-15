@@ -198,7 +198,7 @@ class Create(command.ShowOne):
             nargs='?',
             help="Workflow Execution id which will allow operators to create "
                  "a new workflow execution based on the previously successful "
-                 "executed workflow. Example: mistral execution-create -s "
+                 "executed workflow. Example: -s "
                  "123e4567-e89b-12d3-a456-426655440000")
         parser.add_argument(
             '--id',

@@ -54,6 +54,8 @@ class MistralFormatter(metaclass=abc.ABCMeta):
 class MistralLister(command.Lister, metaclass=abc.ABCMeta):
     supports_all_projects = False
     supports_paging = True
+    marker_help = ('ID of the last entry of the previous page, lists the '
+                   'entries after it.')
 
     @abc.abstractmethod
     def _get_format_function(self):
@@ -75,8 +77,7 @@ class MistralLister(command.Lister, metaclass=abc.ABCMeta):
         parser.add_argument(
             '--marker',
             type=str,
-            help='The last execution uuid of the previous page, displays list '
-                 'of executions after "marker".',
+            help=self.marker_help,
             default='',
             nargs='?'
         )
@@ -90,15 +91,14 @@ class MistralLister(command.Lister, metaclass=abc.ABCMeta):
             '--sort_keys',
             help='Comma-separated list of sort keys to sort results by. '
                  'Default: created_at. '
-                 'Example: mistral execution-list --sort_keys=id,description',
+                 'Example: --sort_keys=id,description',
             default='created_at',
             nargs='?'
         )
         parser.add_argument(
             '--sort_dirs',
             help='Comma-separated list of sort directions. Default: asc. '
-                 'Example: mistral execution-list --sort_keys=id,description '
-                 '--sort_dirs=asc,desc',
+                 'Example: --sort_keys=id,description --sort_dirs=asc,desc',
             default='asc',
             nargs='?'
         )
@@ -134,6 +134,11 @@ class MistralLister(command.Lister, metaclass=abc.ABCMeta):
 
 
 class MistralExecutionLister(MistralLister, metaclass=abc.ABCMeta):
+    marker_help = ('ID of the last entry of the previous page in the sort '
+                   'order, lists the entries after it. The default '
+                   'newest-first list prints each page oldest first, so use '
+                   'its first row.')
+
     def get_parser(self, parsed_args):
         parser = super(MistralExecutionLister, self).get_parser(parsed_args)
         parser.set_defaults(limit=DEFAULT_LIMIT)
