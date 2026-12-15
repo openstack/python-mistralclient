@@ -29,6 +29,7 @@ import requests
 import mistralclient
 from mistralclient.api.v2 import client as mistral_client
 from mistralclient.auth import keystone
+from mistralclient import target
 
 COMMANDS_NAMESPACE = 'openstack.workflow_engine.v2'
 
@@ -38,37 +39,6 @@ AUTH_KEYCLOAK = 'keycloak-oidc'
 AUTH_TYPES = (AUTH_NONE, AUTH_TOKEN, AUTH_KEYCLOAK)
 
 DEFAULT_URL = 'http://localhost:8989/v2'
-
-TARGET_OPTIONS = (
-    # (option suffix, dest, client argument, environment variable, help)
-    ('auth-url', 'target_auth_url', 'target_auth_url',
-     'OS_TARGET_AUTH_URL', 'Keystone URL of the target cloud.'),
-    ('username', 'target_username', 'target_username',
-     'OS_TARGET_USERNAME', 'User name on the target cloud.'),
-    ('password', 'target_password', 'target_api_key',
-     'OS_TARGET_PASSWORD', 'Password on the target cloud.'),
-    ('project-name', 'target_project_name', 'target_project_name',
-     'OS_TARGET_PROJECT_NAME', 'Project name on the target cloud.'),
-    ('project-id', 'target_project_id', 'target_project_id',
-     'OS_TARGET_PROJECT_ID', 'Project ID on the target cloud.'),
-    ('token', 'target_token', 'target_auth_token',
-     'OS_TARGET_AUTH_TOKEN', 'Token for the target cloud.'),
-    ('user-domain-name', 'target_user_domain_name',
-     'target_user_domain_name', 'OS_TARGET_USER_DOMAIN_NAME',
-     'User domain name on the target cloud.'),
-    ('user-domain-id', 'target_user_domain_id', 'target_user_domain_id',
-     'OS_TARGET_USER_DOMAIN_ID', 'User domain ID on the target cloud.'),
-    ('project-domain-name', 'target_project_domain_name',
-     'target_project_domain_name', 'OS_TARGET_PROJECT_DOMAIN_NAME',
-     'Project domain name on the target cloud.'),
-    ('project-domain-id', 'target_project_domain_id',
-     'target_project_domain_id', 'OS_TARGET_PROJECT_DOMAIN_ID',
-     'Project domain ID on the target cloud.'),
-    ('region-name', 'target_region_name', 'target_region_name',
-     'OS_TARGET_REGION_NAME', 'Region name of the target cloud.'),
-    ('cacert', 'target_cacert', 'target_cacert',
-     'OS_TARGET_CACERT', 'CA certificate bundle of the target cloud.'),
-)
 
 
 def env(*names, **kwargs):
@@ -208,57 +178,13 @@ class MistralStandaloneShell(app.App):
             help='Password (Env: MISTRAL_PASSWORD)'
         )
 
-        target = parser.add_argument_group(
-            'Target cloud',
+        target.add_arguments(
+            parser,
             'OpenStack cloud on which the OpenStack actions of the workflow '
             'run, when it is not the one Mistral is deployed in.'
         )
 
-        for suffix, dest, _, env_name, help_text in TARGET_OPTIONS:
-            target.add_argument(
-                '--os-target-%s' % suffix,
-                dest=dest,
-                default=env(env_name),
-                help='%s (Env: %s)' % (help_text, env_name)
-            )
-
-        target.add_argument(
-            '--os-target-insecure',
-            dest='target_insecure',
-            action='store_true',
-            default=env('OS_TARGET_INSECURE', default='').lower() in
-            ('1', 'true', 'yes'),
-            help='Do not verify the TLS certificate of the target cloud '
-                 '(Env: OS_TARGET_INSECURE)'
-        )
-
         return parser
-
-    def _target_kwargs(self):
-        kwargs = {}
-
-        for _, dest, client_arg, _, _ in TARGET_OPTIONS:
-            value = getattr(self.options, dest)
-
-            if value:
-                kwargs[client_arg] = value
-
-        if not kwargs:
-            return {}
-
-        if self.options.target_insecure:
-            kwargs['target_insecure'] = True
-
-        # Same defaults as the Keystone plugin of the deprecated shell.
-        if not (kwargs.get('target_user_domain_id') or
-                kwargs.get('target_user_domain_name')):
-            kwargs['target_user_domain_id'] = 'default'
-
-        if not (kwargs.get('target_project_domain_id') or
-                kwargs.get('target_project_domain_name')):
-            kwargs['target_project_domain_id'] = 'default'
-
-        return kwargs
 
     def client_kwargs(self):
         """Return the arguments to build the Mistral client with."""
@@ -282,7 +208,7 @@ class MistralStandaloneShell(app.App):
         if self.options.profile:
             kwargs['profile'] = self.options.profile
 
-        target_kwargs = self._target_kwargs()
+        target_kwargs = target.client_kwargs(vars(self.options))
 
         if auth_type == AUTH_KEYCLOAK:
             missing = [

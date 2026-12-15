@@ -17,6 +17,8 @@ import logging
 
 from osc_lib import utils
 
+from mistralclient import target
+
 LOG = logging.getLogger(__name__)
 
 DEFAULT_WORKFLOW_API_VERSION = '2'
@@ -45,7 +47,8 @@ def make_client(instance):
 
     client = workflow_client(
         mistral_url=mistral_url, session=instance.session,
-        cacert=instance._cacert if instance._cacert else None)
+        cacert=instance._cacert if instance._cacert else None,
+        **target.client_kwargs(instance._cli_options.config))
 
     return client
 
@@ -61,5 +64,11 @@ def build_option_parser(parser):
         help='Workflow API version, default=' +
              DEFAULT_WORKFLOW_API_VERSION +
              ' (Env: OS_WORKFLOW_API_VERSION)')
+
+    target.add_arguments(
+        parser,
+        'OpenStack cloud on which the OpenStack actions of the workflow '
+        'run, when it is not the one Mistral is deployed in.'
+    )
 
     return parser
