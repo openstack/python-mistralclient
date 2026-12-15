@@ -1,0 +1,5 @@
+---
+fixes:
+  - |
+    List commands no longer print a row of empty values when there is
+    nothing to list. For example ``-f json`` now prints ``[]``.

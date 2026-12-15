@@ -126,12 +126,7 @@ class MistralLister(command.Lister, metaclass=abc.ABCMeta):
         if not isinstance(ret, list):
             ret = [ret]
 
-        data = [f(r)[1] for r in ret]
-
-        if data:
-            return f()[0], data
-        else:
-            return f()
+        return f()[0], [f(r)[1] for r in ret]
 
 
 class MistralExecutionLister(MistralLister, metaclass=abc.ABCMeta):
@@ -167,12 +162,7 @@ class MistralExecutionLister(MistralLister, metaclass=abc.ABCMeta):
         if reverse_results:
             ret.reverse()
 
-        data = [f(r)[1] for r in ret]
-
-        if data:
-            return f()[0], data
-        else:
-            return f()
+        return f()[0], [f(r)[1] for r in ret]
 
 
 def with_output(format_function):

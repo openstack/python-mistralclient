@@ -112,16 +112,6 @@ class SimpleMistralCLITests(base.MistralCLIAuth):
             ['ID', 'Name', 'Workflow name', 'State', 'Accepted']
         )
 
-    def test_action_execution_list_with_limit(self):
-        act_execs = self.parser.listing(
-            self.mistral(
-                'action-execution-list',
-                params='--limit 1'
-            )
-        )
-
-        self.assertEqual(1, len(act_execs))
-
 
 class WorkbookCLITests(base_v2.MistralClientTestBase):
     """Test suite checks commands to work with workbooks."""

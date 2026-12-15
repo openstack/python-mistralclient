@@ -167,6 +167,10 @@ class TestCLITriggersV2(base.BaseCommandTest):
             result[1]
         )
 
+        self.client.cron_triggers.list.return_value = []
+
+        self.assertEqual([], self.call(cron_triggers_cmd.List)[1])
+
     def test_get(self):
         self.client.cron_triggers.get.return_value = TRIGGER
 
