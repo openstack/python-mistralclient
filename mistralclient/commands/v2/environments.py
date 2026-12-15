@@ -24,6 +24,7 @@ from mistralclient import utils
 
 class EnvironmentFormatter(base.MistralFormatter):
     COLUMNS = [
+        ('id', 'ID'),
         ('name', 'Name'),
         ('description', 'Description'),
         ('variables', 'Variables'),
@@ -43,6 +44,7 @@ class EnvironmentFormatter(base.MistralFormatter):
 
         if environment:
             data = (
+                environment.id,
                 environment.name,)
             if hasattr(environment, 'description'):
                 data += (environment.description or '<none>',)

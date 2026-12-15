@@ -22,6 +22,7 @@ from mistralclient.tests.unit import base
 
 
 TRIGGER_DICT = {
+    'id': '1-2-3-4',
     'name': 'my_trigger',
     'workflow_name': 'flow1',
     'workflow_input': {},
@@ -55,7 +56,7 @@ class TestCLITriggersV2(base.BaseCommandTest):
         mock_convert.assert_not_called()
         self.assertEqual(
             (
-                'my_trigger', 'flow1', {}, '* * * * *',
+                '1-2-3-4', 'my_trigger', 'flow1', {}, '* * * * *',
                 '4242-12-20 13:37', 5, 'private', '1', '1'
             ),
             result[1]
@@ -81,7 +82,7 @@ class TestCLITriggersV2(base.BaseCommandTest):
             'my_trigger', 'flow1', {}, {}, '* * * * *', '4242-12-20 18:37', 5)
         self.assertEqual(
             (
-                'my_trigger', 'flow1', {}, '* * * * *',
+                '1-2-3-4', 'my_trigger', 'flow1', {}, '* * * * *',
                 '4242-12-20 13:37', 5, 'private', '1', '1'
             ),
             result[1]
@@ -161,7 +162,7 @@ class TestCLITriggersV2(base.BaseCommandTest):
 
         self.assertEqual(
             [(
-                'my_trigger', 'flow1', {}, '* * * * *',
+                '1-2-3-4', 'my_trigger', 'flow1', {}, '* * * * *',
                 '4242-12-20 13:37', 5, 'private', '1', '1'
             )],
             result[1]
@@ -178,7 +179,7 @@ class TestCLITriggersV2(base.BaseCommandTest):
 
         self.assertEqual(
             (
-                'my_trigger', 'flow1', {}, '* * * * *',
+                '1-2-3-4', 'my_trigger', 'flow1', {}, '* * * * *',
                 '4242-12-20 13:37', 5, 'private', '1', '1'
             ),
             result[1]

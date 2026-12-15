@@ -31,6 +31,7 @@ class ActionExecutionFormatter(base.MistralFormatter):
     COLUMNS = [
         ('id', 'ID'),
         ('name', 'Name'),
+        ('description', 'Description'),
         ('workflow_name', 'Workflow name'),
         ('workflow_namespace', 'Workflow namespace'),
         ('task_name', 'Task name'),
@@ -61,6 +62,7 @@ class ActionExecutionFormatter(base.MistralFormatter):
             data = (
                 action_ex.id,
                 action_ex.name,
+                action_ex.description,
                 action_ex.workflow_name,
                 action_ex.workflow_namespace,
                 task_name,

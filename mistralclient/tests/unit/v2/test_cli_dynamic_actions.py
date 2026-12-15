@@ -50,6 +50,7 @@ class TestCLIDynamicActions(base.BaseCommandTest):
             (
                 '1-2-3-4',
                 'my_action',
+                '',
                 'MyAction',
                 '2-3-4-5',
                 'my_module',
@@ -79,6 +80,7 @@ class TestCLIDynamicActions(base.BaseCommandTest):
             (
                 '1-2-3-4',
                 'my_action',
+                '',
                 'MyAction',
                 '2-3-4-5',
                 'my_module',
@@ -112,6 +114,7 @@ class TestCLIDynamicActions(base.BaseCommandTest):
             (
                 '1-2-3-4',
                 'my_action',
+                '',
                 'MyNewAction',
                 '2-3-4-5',
                 'my_module',
@@ -141,6 +144,7 @@ class TestCLIDynamicActions(base.BaseCommandTest):
             (
                 '1-2-3-4',
                 'my_action',
+                '',
                 'MyNewAction',
                 '2-3-4-5',
                 'my_module',
@@ -162,6 +166,7 @@ class TestCLIDynamicActions(base.BaseCommandTest):
                 (
                     '1-2-3-4',
                     'my_action',
+                    '',
                     'MyAction',
                     '2-3-4-5',
                     'my_module',
@@ -183,6 +188,7 @@ class TestCLIDynamicActions(base.BaseCommandTest):
             (
                 '1-2-3-4',
                 'my_action',
+                '',
                 'MyAction',
                 '2-3-4-5',
                 'my_module',

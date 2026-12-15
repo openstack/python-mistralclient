@@ -1,0 +1,11 @@
+---
+fixes:
+  - |
+    Add the missing columns: ``Description`` for action executions,
+    ``Namespace`` for action definitions and dynamic actions, and ``ID`` for
+    environments and cron triggers.
+upgrade:
+  - |
+    The new columns move the next ones of these commands. Scripts that read
+    their ``-f value`` or ``-f csv`` output by position should select the
+    columns with ``-c``.

@@ -24,6 +24,7 @@ from mistralclient import utils
 
 class CronTriggerFormatter(base.MistralFormatter):
     COLUMNS = [
+        ('id', 'ID'),
         ('name', 'Name'),
         ('workflow_name', 'Workflow'),
         ('workflow_params', 'Params'),
@@ -45,6 +46,7 @@ class CronTriggerFormatter(base.MistralFormatter):
             # TODO(rakhmerov:):    else base.cut(trigger.workflow_input)
 
             data = (
+                trigger.id,
                 trigger.name,
                 trigger.workflow_name,
                 trigger.workflow_params,

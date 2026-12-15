@@ -27,6 +27,7 @@ class ActionFormatter(base.MistralFormatter):
     COLUMNS = [
         ('id', 'ID'),
         ('name', 'Name'),
+        ('namespace', 'Namespace'),
         ('is_system', 'Is system'),
         ('input', 'Input'),
         ('description', 'Description'),
@@ -46,6 +47,7 @@ class ActionFormatter(base.MistralFormatter):
             data = (
                 action.id,
                 action.name,
+                action.namespace,
                 action.is_system,
                 input_,
                 desc,

@@ -23,6 +23,7 @@ class DynamicActionFormatter(base.MistralFormatter):
     COLUMNS = [
         ('id', 'ID'),
         ('name', 'Name'),
+        ('namespace', 'Namespace'),
         ('class_name', 'Class'),
         ('code_source_id', 'Code source ID'),
         ('code_source_name', 'Code source name'),
@@ -38,6 +39,7 @@ class DynamicActionFormatter(base.MistralFormatter):
             data = (
                 action.id,
                 action.name,
+                action.namespace,
                 action.class_name,
                 action.code_source_id,
                 action.code_source_name,

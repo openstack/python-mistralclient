@@ -27,6 +27,7 @@ from mistralclient.tests.unit import base
 
 
 ENVIRONMENT_DICT = {
+    'id': '1-2-3-4',
     'name': 'env1',
     'description': 'Test Environment #1',
     'scope': 'private',
@@ -41,7 +42,8 @@ ENVIRONMENT_DICT = {
 }
 
 ENVIRONMENT = environments.Environment(mock, ENVIRONMENT_DICT)
-EXPECTED_RESULT = (ENVIRONMENT_DICT['name'],
+EXPECTED_RESULT = (ENVIRONMENT_DICT['id'],
+                   ENVIRONMENT_DICT['name'],
                    ENVIRONMENT_DICT['description'],
                    jsonutils.dumps(ENVIRONMENT_DICT['variables'], indent=4),
                    ENVIRONMENT_DICT['scope'],
@@ -98,7 +100,8 @@ class TestCLIEnvironmentsV2(base.BaseCommandTest):
 
     def test_list(self):
         self.client.environments.list.return_value = [ENVIRONMENT]
-        expected = (ENVIRONMENT_DICT['name'],
+        expected = (ENVIRONMENT_DICT['id'],
+                    ENVIRONMENT_DICT['name'],
                     ENVIRONMENT_DICT['description'],
                     ENVIRONMENT_DICT['scope'],
                     ENVIRONMENT_DICT['created_at'],
