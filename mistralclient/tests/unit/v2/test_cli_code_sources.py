@@ -138,6 +138,9 @@ class TestCLICodeSources(base.BaseCommandTest):
             ('1-2-3-4', 'hello_module', '', '12345', 'private', '1', '1'),
             result[1]
         )
+        self.assertEqual(
+            '1-2-3-4', self.client.code_sources.update.call_args[0][0]
+        )
 
     def test_list(self):
         self.client.code_sources.list.return_value = [CODE_SRC]

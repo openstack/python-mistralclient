@@ -196,7 +196,6 @@ class Update(command.ShowOne):
             type=argparse.FileType('r'),
             help='Code source content'
         )
-        parser.add_argument('--id', help='Code source ID.')
         parser.add_argument(
             '--namespace',
             nargs='?',

@@ -1,0 +1,6 @@
+---
+upgrade:
+  - |
+    The ``--id`` option of ``code source update`` has been removed. It was
+    accepted but ignored. Pass the name or the ID of the code source as the
+    positional argument instead.
