@@ -1,0 +1,5 @@
+---
+fixes:
+  - |
+    ``action definition update --namespace`` now sends the namespace to the
+    API. It was ignored before.

@@ -111,12 +111,19 @@ class TestCLIActionsV2(base.BaseCommandTest):
     def test_update(self, mock_open):
         self.client.actions.update.return_value = [ACTION]
 
-        result = self.call(action_cmd.Update, app_args=['my_action.yaml'])
+        result = self.call(
+            action_cmd.Update,
+            app_args=['my_action.yaml', '--namespace', 'test_namespace']
+        )
 
         self.assertEqual(
             [('1234-4567-7894-7895', 'a', 'test_namespace', True, "param1",
               'My cool action', 'test', '1', '1')],
             result[1]
+        )
+        self.assertEqual(
+            'test_namespace',
+            self.client.actions.update.call_args[1]['namespace']
         )
 
     @mock.patch('argparse.open', create=True)

@@ -242,7 +242,8 @@ class Update(base.MistralLister):
         return mistral_client.actions.update(
             parsed_args.definition.read(),
             scope=scope,
-            id=parsed_args.id
+            id=parsed_args.id,
+            namespace=parsed_args.namespace
         )
 
 
