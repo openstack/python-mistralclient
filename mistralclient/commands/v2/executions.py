@@ -653,9 +653,7 @@ class SubExecutionsBaseLister(cliff_lister):
         if not isinstance(execs_list, list):
             execs_list = [execs_list]
 
-        data = [format_func(r)[1] for r in execs_list]
-
-        return (format_func()[0], data) if data else format_func()
+        return format_func()[0], [format_func(r)[1] for r in execs_list]
 
 
 class SubExecutionsLister(SubExecutionsBaseLister):

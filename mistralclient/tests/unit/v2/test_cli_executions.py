@@ -285,6 +285,15 @@ class TestCLIExecutionsV2(base.BaseCommandTest):
             self.client.executions.get_ex_sub_executions.call_args_list
         )
 
+        self.client.executions.get_ex_sub_executions.return_value = []
+
+        result = self.call(
+            execution_cmd.SubExecutionsLister,
+            app_args=[EXEC_DICT['id']]
+        )
+
+        self.assertEqual([], result[1])
+
     def test_sub_executions_include_output(self):
         self.client.executions.get_ex_sub_executions.return_value = \
             EXECS_LIST
